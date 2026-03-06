@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeX - Advanced Trading Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="TradeX is an advanced trading platform for crypto and stocks with real time charts.">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3" />
+            </svg>
+            <span>TradeX</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#markets">Markets</a>
+            <a href="#trade">Trade</a>
+            <a href="#portfolio">Portfolio</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="btn btn-outline" id="login-btn">Log In</button>
+            <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+        </div>
+    </header>
+
+    <!-- Ticker Tape -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="ticker-tape">
+            <!-- Populated via JS -->
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard" id="trade">
+        <!-- Sidebar - Watchlist -->
+        <aside class="sidebar panel glass">
+            <h2>Watchlist</h2>
+            <div class="watchlist" id="watchlist">
+                <!-- Populated via JS -->
+            </div>
+        </aside>
+
+        <!-- Center - Chart -->
+        <section class="chart-area panel glass">
+            <div class="chart-header">
+                <div class="pair-info">
+                    <h2 id="current-pair">BTC/USD</h2>
+                    <span class="price up" id="current-price">$64,230.50</span>
+                </div>
+                <div class="chart-timeframes">
+                    <button class="active">1H</button>
+                    <button>4H</button>
+                    <button>1D</button>
+                    <button>1W</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="tradingChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Right - Order Panel -->
+        <aside class="order-panel panel glass">
+            <div class="order-tabs">
+                <button class="active" onclick="switchOrderType('buy')">Buy</button>
+                <button onclick="switchOrderType('sell')">Sell</button>
+            </div>
+            <div class="order-form">
+                <div class="input-group">
+                    <label>Price</label>
+                    <input type="number" id="order-price" value="64230.50">
+                    <span class="suffix">USD</span>
+                </div>
+                <div class="input-group">
+                    <label>Amount</label>
+                    <input type="number" id="order-amount" placeholder="0.00">
+                    <span class="suffix">BTC</span>
+                </div>
+                <div class="input-group">
+                    <label>Total</label>
+                    <input type="number" id="order-total" placeholder="0.00" readonly>
+                    <span class="suffix">USD</span>
+                </div>
+                <button class="btn btn-primary btn-buy" id="submit-order">Buy BTC</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Markets Section -->
+    <section id="markets" class="content-section glass" style="display: none;">
+        <div class="section-container">
+            <h1>Market Overview</h1>
+            <p>Explore real-time data across various asset classes.</p>
+            <div class="market-grid" id="market-grid">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="content-section glass" style="display: none;">
+        <div class="section-container">
+            <h1>Your Portfolio</h1>
+            <div class="portfolio-stats">
+                <div class="stat-card">
+                    <label>Total Balance</label>
+                    <div class="value">$124,500.00</div>
+                    <div class="change up">+12.5%</div>
+                </div>
+                <!-- More cards can be added here -->
+            </div>
+            <div class="asset-list glass">
+                <h3>Your Assets</h3>
+                <div id="portfolio-assets">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content glass">
+            <button class="close-modal" onclick="closeAuth()">&times;</button>
+            <div class="auth-box">
+                <h2 id="auth-title">Welcome to TradeX</h2>
+                <p id="auth-subtitle">Institutional grade trading for everyone.</p>
+                <div class="order-tabs" style="margin: 1.5rem 0;">
+                    <button id="tab-login" class="active" onclick="switchAuthTab('login')">Login</button>
+                    <button id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</button>
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="name@company.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button class="btn btn-primary"
+                    style="width: 100%; padding: 0.75rem; font-size: 1rem; margin-top: 1rem;">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications" class="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
